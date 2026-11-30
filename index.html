@@ -6,14 +6,9 @@
 <title>STRYV365 | Trauma-Informed Youth Programming</title>
 <meta name="description" content="STRYV365 equips youth with a resilient mindset through trauma-informed programming in education, athletics, and activities.">
 
-<!-- Keeps search engines out while this is a working draft. The page
-     shows students by name, so it should not be indexed until the real
-     site goes live. Delete this line at launch. -->
+<!-- Keeps search engines out while this is a working draft. Delete at launch. -->
 <meta name="robots" content="noindex, nofollow">
 
-<!-- Browser tab icon. The SVG carries both versions: the mark is brand
-     black on a light tab and switches to white on a dark one. PNGs are
-     fallbacks for browsers that don't take SVG icons. -->
 <link rel="icon" href="images/logos/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="images/logos/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="images/logos/apple-touch-icon.png">
@@ -52,25 +47,60 @@
     <a href="index.html" class="logo">
       <img src="images/logos/stryv365-logo.svg" alt="STRYV365">
     </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
     <nav class="nav">
-      <a href="#">Who We Are</a>
-      <a href="#">What We Do</a>
-      <a href="#">Programs</a>
-      <a href="#">News &amp; Events</a>
-      <a href="#">Resources</a>
+    <div class="nav-item">
+      <a href="about.html">Who We Are</a>
+      <div class="submenu">
+        <a href="about.html">About STRYV365</a>
+        <a href="team/index.html">Our Team</a>
+        <a href="team/board.html">Our Board</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="programs/index.html">Programs</a>
+      <div class="submenu">
+        <a href="programs/peak-team.html" class="exact">peak team</a>
+        <a href="programs/resilience-in-sports.html">Resilience in Sports</a>
+        <a href="programs/stryvtime.html" class="exact">STRYVtime</a>
+        <a href="programs/brain-agents.html">Brain Agents</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="events/index.html">News &amp; Events</a>
+      <div class="submenu">
+        <a href="events/trivia-night.html">Virtual Trivia Night</a>
+        <a href="events/golf-outing.html">Fore The Kids Golf Outing</a>
+        <a href="events/trauma-symposium.html">Trauma Symposium</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="resources/success-stories.html">Success Stories</a>
+    </div>
+    <div class="nav-item">
+      <a href="resources/index.html">Resources</a>
+      <div class="submenu">
+        <a href="resources/articles.html">Published Articles</a>
+        <a href="resources/partners.html">Our Partners</a>
+        <a href="resources/resiliency-study.html">Resiliency Study</a>
+      </div>
+    </div>
     </nav>
     <div class="header-cta">
-      <a href="#" class="btn btn-line">Enroll</a>
-      <a href="#" class="btn btn-red">Donate</a>
+      <a href="enroll.html" class="btn btn-line">Enroll</a>
+      <a href="donate.html" class="btn btn-red">Donate</a>
     </div>
   </div>
 </header>
+
 
 <!-- banner: rotates every 6s. Images are 2400x1080. Nothing is
      overlaid, so any photo or designed graphic can go in. -->
 <div class="banner" id="banner">
   <div class="slide active"><img src="images/banner-plain.jpg" alt="STRYV365 staff walking with a group of young participants"></div>
-  <div class="slide"><img src="images/banner-trivia-night.png" alt="Virtual Trivia Night, December 1 2026, 7 to 8 PM CST"></div>
+  <div class="slide"><a href="events/trivia-night-2026.html"><img src="images/banner-trivia-night.png" alt="Virtual Trivia Night, December 1 2026, 7 to 8 PM CST"></a></div>
   <div class="slide"><img src="images/banner-vip.jpg" alt="STRYV365 supporters and ambassadors"></div>
 
   <div class="banner-nav">
@@ -94,8 +124,8 @@
     <div class="intro-side">
       <p>By age 18, practically every child has experienced trauma. STRYV365 builds a resilient mindset through non-clinical, trauma-informed programming.</p>
       <div class="intro-actions">
-        <a href="#" class="btn btn-red btn-lg">Enroll a Student</a>
-        <a href="#" class="btn btn-line btn-lg">Partner With Us</a>
+        <a href="enroll.html" class="btn btn-red btn-lg">Enroll a Student</a>
+        <a href="partner.html" class="btn btn-line btn-lg">Partner With Us</a>
       </div>
     </div>
   </div>
@@ -119,9 +149,9 @@
       <p class="big">To equip youth with a <em>resilient mindset</em> through trauma-informed programming in education, athletics, and activities.</p>
       <p>STRYV365 creates customized, non-clinical trauma-informed programming designed to foster positive childhood relationships, strengthen interpersonal skills, and increase the ability to be resilient during challenging times.</p>
       <p>Trauma can be verbal, emotional, sexual, or physical. It happens at home, at school, in the neighborhood, and in any relationship. We meet kids where they already are.</p>
-      <a href="#" class="btn btn-line" style="margin-top:14px">About STRYV365</a>
+      <a href="about.html" class="btn btn-line" style="margin-top:14px">About STRYV365</a>
     </div>
-    <div><img src="images/mission-portrait.jpg" alt="A STRYV365 coach mentor with a student"></div>
+    <div><a href="about.html"><img src="images/mission-portrait.jpg" alt="A STRYV365 coach mentor with a student"></a></div>
   </div>
 </section>
 
@@ -136,34 +166,34 @@
         <h2>Ways we reach kids.</h2>
         <p>Each one is a process we can grow from together.</p>
       </div>
-      <a href="#" class="btn btn-line">All Programs</a>
+      <a href="programs/index.html" class="btn btn-line">All Programs</a>
     </div>
 
     <div class="prog-grid">
 
-      <article class="prog" id="peak-team">
+      <a class="prog" id="peak-team" href="programs/peak-team.html">
         <img src="images/program-peak-team.jpg" alt="Students in a peak team session">
         <div class="prog-tag">Core Program</div>
         <h3 class="exact">peak team</h3>
         <p>Coach-mentor-led group sessions during PE, lunch, or class time. Performance, empowerment, adaptation, and knowledge, built through activities kids actually want to do.</p>
-        <a href="#" class="prog-link">Explore peak team</a>
-      </article>
+        <span class="prog-link">Explore peak team</span>
+      </a>
 
-      <article class="prog" id="resilience-in-sports">
+      <a class="prog" id="resilience-in-sports" href="programs/resilience-in-sports.html">
         <img src="images/program-ris.jpg" alt="A Resilience in Sports basketball session">
         <div class="prog-tag">Athletics</div>
         <h3 class="exact">Resilience in Sports</h3>
         <p>Mental skills and trauma-informed coaching built for athletic programs, so teams carry the same resilience framework onto the court and the field.</p>
-        <a href="#" class="prog-link">Explore Resilience in Sports</a>
-      </article>
+        <span class="prog-link">Explore Resilience in Sports</span>
+      </a>
 
-      <article class="prog" id="stryvtime">
+      <a class="prog" id="stryvtime" href="programs/stryvtime.html">
         <img src="images/program-stryvtime.jpg" alt="A STRYVtime group session in a school gym">
         <div class="prog-tag">Mentorship</div>
         <h3 class="exact">STRYVtime</h3>
         <p>Small-group and one-on-one time with a dedicated mentor, for the kids who need more than a group session can give them.</p>
-        <a href="#" class="prog-link">Explore STRYVtime</a>
-      </article>
+        <span class="prog-link">Explore STRYVtime</span>
+      </a>
 
     </div>
   </div>
@@ -208,7 +238,7 @@
       <button class="story-arrow" id="story-next" aria-label="Next story">&#10095;</button>
     </div>
 
-    <div class="stories-foot"><a href="#" class="btn btn-line-w">Read More Stories</a></div>
+    <div class="stories-foot"><a href="resources/success-stories.html" class="btn btn-line-w">Read More Stories</a></div>
   </div>
 </section>
 
@@ -225,7 +255,7 @@
           <div>
             <h4>Virtual Trivia Night 2026</h4>
             <p>Our annual virtual fundraiser, open to everyone. Teams of up to six.</p>
-            <a href="#" class="event-link">Register →</a>
+            <a href="events/trivia-night-2026.html" class="event-link">Register →</a>
           </div>
         </div>
 
@@ -234,7 +264,7 @@
           <div>
             <h4>Fore The Kids Golf Outing</h4>
             <p>Sponsorships and foursomes available. Proceeds fund summer programming.</p>
-            <a href="#" class="event-link">Details →</a>
+            <a href="events/golf-outing-2026.html" class="event-link">Details →</a>
           </div>
         </div>
 
@@ -243,7 +273,7 @@
           <div>
             <h4>Trauma Symposium 2027</h4>
             <p>A full day of trauma-informed practice for educators, coaches, and partners.</p>
-            <a href="#" class="event-link">Details →</a>
+            <a href="events/trauma-symposium-2026.html" class="event-link">Details →</a>
           </div>
         </div>
       </div>
@@ -265,7 +295,7 @@
 
     </div>
 
-    <div class="news-actions"><a href="#" class="btn btn-line">All News &amp; Events</a></div>
+    <div class="news-actions"><a href="events/index.html" class="btn btn-line">All News &amp; Events</a></div>
   </div>
 </section>
 
@@ -276,7 +306,7 @@
   <div class="wrap">
     <div class="head-row">
       <div class="sec-head"><span class="sec-label">Our Partners</span><h2>We don't do this alone.</h2></div>
-      <a href="#" class="btn btn-line">All Partners</a>
+      <a href="resources/partners.html" class="btn btn-line">All Partners</a>
     </div>
   </div>
 
@@ -284,57 +314,58 @@
     <div class="marquee-track">
       <!-- The set is listed twice. Both halves must stay identical
            or the loop will jump when it wraps. -->
-      <a href="#" class="plogo"><img src="images/partners/7uice-foundation.png" alt="7uice Foundation"></a>
-      <a href="#" class="plogo"><img src="images/partners/adelante-emma-donnan.png" alt="Adelante&#x27;s Emma Donnan Elementary &amp; Middle School"></a>
-      <a href="#" class="plogo"><img src="images/partners/advancing-healthier-wisconsin.png" alt="Advancing A Healthier Wisconsin Endowment"></a>
-      <a href="#" class="plogo"><img src="images/partners/all-in-milwaukee.png" alt="All In Milwaukee"></a>
-      <a href="#" class="plogo"><img src="images/partners/auer-avenue-school.png" alt="Auer Avenue School"></a>
-      <a href="#" class="plogo"><img src="images/partners/big-brothers-big-sisters.png" alt="Big Brothers Big Sisters"></a>
-      <a href="#" class="plogo"><img src="images/partners/boys-girls-club-mke.png" alt="Boys &amp; Girls Clubs of Greater Milwaukee"></a>
-      <a href="#" class="plogo"><img src="images/partners/build-chicago.png" alt="BUILD Chicago"></a>
-      <a href="#" class="plogo"><img src="images/partners/chicago-urban-league.png" alt="Chicago Urban League"></a>
-      <a href="#" class="plogo"><img src="images/partners/chick-fil-a-greendale.png" alt="Chick-fil-A Greendale"></a>
-      <a href="#" class="plogo"><img src="images/partners/city-of-milwaukee-ocws.png" alt="City of Milwaukee&#x27;s Office of Community Wellness and Safety"></a>
-      <a href="#" class="plogo"><img src="images/partners/city-on-a-hill.png" alt="City On A Hill"></a>
-      <a href="#" class="plogo"><img src="images/partners/clarke-street-school.png" alt="Clarke Street School"></a>
-      <a href="#" class="plogo"><img src="images/partners/compass.png" alt="Compass"></a>
-      <a href="#" class="plogo"><img src="images/partners/dr-howard-fuller.png" alt="Dr. Howard Fuller Collegiate Academy"></a>
-      <a href="#" class="plogo"><img src="images/partners/garfields-502.png" alt="Garfield&#x27;s 502"></a>
-      <a href="#" class="plogo"><img src="images/partners/gary-comer-youth-center.png" alt="Gary Comer Youth Center"></a>
-      <a href="#" class="plogo"><img src="images/partners/hafa.png" alt="HAFA"></a>
-      <a href="#" class="plogo"><img src="images/partners/hapa.png" alt="HAPA"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/7uice-foundation.png" alt="7uice Foundation"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/adelante-emma-donnan.png" alt="Adelante&#x27;s Emma Donnan Elementary &amp; Middle School"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/advancing-healthier-wisconsin.png" alt="Advancing A Healthier Wisconsin Endowment"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/all-in-milwaukee.png" alt="All In Milwaukee"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/auer-avenue-school.png" alt="Auer Avenue School"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/big-brothers-big-sisters.png" alt="Big Brothers Big Sisters"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/boys-girls-club-mke.png" alt="Boys &amp; Girls Clubs of Greater Milwaukee"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/build-chicago.png" alt="BUILD Chicago"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/chicago-urban-league.png" alt="Chicago Urban League"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/chick-fil-a-greendale.png" alt="Chick-fil-A Greendale"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/city-of-milwaukee-ocws.png" alt="City of Milwaukee&#x27;s Office of Community Wellness and Safety"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/city-on-a-hill.png" alt="City On A Hill"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/clarke-street-school.png" alt="Clarke Street School"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/compass.png" alt="Compass"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/dr-howard-fuller.png" alt="Dr. Howard Fuller Collegiate Academy"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/garfields-502.png" alt="Garfield&#x27;s 502"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/gary-comer-youth-center.png" alt="Gary Comer Youth Center"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/hafa.png" alt="HAFA"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/hapa.png" alt="HAPA"></a>
 
-      <a href="#" class="plogo"><img src="images/partners/7uice-foundation.png" alt="7uice Foundation"></a>
-      <a href="#" class="plogo"><img src="images/partners/adelante-emma-donnan.png" alt="Adelante&#x27;s Emma Donnan Elementary &amp; Middle School"></a>
-      <a href="#" class="plogo"><img src="images/partners/advancing-healthier-wisconsin.png" alt="Advancing A Healthier Wisconsin Endowment"></a>
-      <a href="#" class="plogo"><img src="images/partners/all-in-milwaukee.png" alt="All In Milwaukee"></a>
-      <a href="#" class="plogo"><img src="images/partners/auer-avenue-school.png" alt="Auer Avenue School"></a>
-      <a href="#" class="plogo"><img src="images/partners/big-brothers-big-sisters.png" alt="Big Brothers Big Sisters"></a>
-      <a href="#" class="plogo"><img src="images/partners/boys-girls-club-mke.png" alt="Boys &amp; Girls Clubs of Greater Milwaukee"></a>
-      <a href="#" class="plogo"><img src="images/partners/build-chicago.png" alt="BUILD Chicago"></a>
-      <a href="#" class="plogo"><img src="images/partners/chicago-urban-league.png" alt="Chicago Urban League"></a>
-      <a href="#" class="plogo"><img src="images/partners/chick-fil-a-greendale.png" alt="Chick-fil-A Greendale"></a>
-      <a href="#" class="plogo"><img src="images/partners/city-of-milwaukee-ocws.png" alt="City of Milwaukee&#x27;s Office of Community Wellness and Safety"></a>
-      <a href="#" class="plogo"><img src="images/partners/city-on-a-hill.png" alt="City On A Hill"></a>
-      <a href="#" class="plogo"><img src="images/partners/clarke-street-school.png" alt="Clarke Street School"></a>
-      <a href="#" class="plogo"><img src="images/partners/compass.png" alt="Compass"></a>
-      <a href="#" class="plogo"><img src="images/partners/dr-howard-fuller.png" alt="Dr. Howard Fuller Collegiate Academy"></a>
-      <a href="#" class="plogo"><img src="images/partners/garfields-502.png" alt="Garfield&#x27;s 502"></a>
-      <a href="#" class="plogo"><img src="images/partners/gary-comer-youth-center.png" alt="Gary Comer Youth Center"></a>
-      <a href="#" class="plogo"><img src="images/partners/hafa.png" alt="HAFA"></a>
-      <a href="#" class="plogo"><img src="images/partners/hapa.png" alt="HAPA"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/7uice-foundation.png" alt="7uice Foundation"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/adelante-emma-donnan.png" alt="Adelante&#x27;s Emma Donnan Elementary &amp; Middle School"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/advancing-healthier-wisconsin.png" alt="Advancing A Healthier Wisconsin Endowment"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/all-in-milwaukee.png" alt="All In Milwaukee"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/auer-avenue-school.png" alt="Auer Avenue School"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/big-brothers-big-sisters.png" alt="Big Brothers Big Sisters"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/boys-girls-club-mke.png" alt="Boys &amp; Girls Clubs of Greater Milwaukee"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/build-chicago.png" alt="BUILD Chicago"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/chicago-urban-league.png" alt="Chicago Urban League"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/chick-fil-a-greendale.png" alt="Chick-fil-A Greendale"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/city-of-milwaukee-ocws.png" alt="City of Milwaukee&#x27;s Office of Community Wellness and Safety"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/city-on-a-hill.png" alt="City On A Hill"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/clarke-street-school.png" alt="Clarke Street School"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/compass.png" alt="Compass"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/dr-howard-fuller.png" alt="Dr. Howard Fuller Collegiate Academy"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/garfields-502.png" alt="Garfield&#x27;s 502"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/gary-comer-youth-center.png" alt="Gary Comer Youth Center"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/hafa.png" alt="HAFA"></a>
+      <a href="resources/partners.html" class="plogo"><img src="images/partners/hapa.png" alt="HAPA"></a>
     </div>
   </div>
 </section>
 
+
 <!-- donate -->
-<section class="donate" id="donate">
+<section class="donate">
   <div class="wrap">
     <h2>Every dollar counts.</h2>
     <p>Your gift puts a trained, consistent adult in front of a kid who needs one. STRYV365 is a 501(c)(3) public charity.</p>
     <div class="donate-actions">
-      <a href="#" class="btn btn-white btn-lg">Donate Today</a>
-      <a href="#" class="btn btn-line-w btn-lg">Other Ways to Give</a>
+      <a href="donate.html" class="btn btn-white btn-lg">Donate Today</a>
+      <a href="other-ways-to-give.html" class="btn btn-line-w btn-lg">Other Ways to Give</a>
     </div>
   </div>
 </section>
@@ -361,33 +392,33 @@
       <div>
         <h5>Who We Are</h5>
         <ul>
-          <li><a href="#about">About STRYV365</a></li>
-          <li><a href="#">Our Team</a></li>
-          <li><a href="#">Our Board</a></li>
-          <li><a href="#partners">Partners</a></li>
-          <li><a href="#">Careers</a></li>
+          <li><a href="about.html">About STRYV365</a></li>
+          <li><a href="team/index.html">Our Team</a></li>
+          <li><a href="team/board.html">Our Board</a></li>
+          <li><a href="resources/partners.html">Our Partners</a></li>
+          <li><a href="partner.html">Careers</a></li>
         </ul>
       </div>
 
       <div>
         <h5>Programming</h5>
         <ul>
-          <li><a href="#peak-team" class="exact">peak team</a></li>
-          <li><a href="#resilience-in-sports">Resilience in Sports</a></li>
-          <li><a href="#stryvtime" class="exact">STRYVtime</a></li>
-          <li><a href="#">Resiliency Study</a></li>
-          <li><a href="#">Resources</a></li>
+          <li><a href="programs/peak-team.html" class="exact">peak team</a></li>
+          <li><a href="programs/resilience-in-sports.html">Resilience in Sports</a></li>
+          <li><a href="programs/stryvtime.html" class="exact">STRYVtime</a></li>
+          <li><a href="programs/brain-agents.html">Brain Agents</a></li>
+          <li><a href="resources/resiliency-study.html">Resiliency Study</a></li>
         </ul>
       </div>
 
       <div>
         <h5>Get Involved</h5>
         <ul>
-          <li><a href="#donate">Donate</a></li>
-          <li><a href="#">Enroll</a></li>
-          <li><a href="#events">Events</a></li>
-          <li><a href="https://stryv365.myshopify.com/" target="_blank" rel="noopener">Shop</a></li>
-          <li><a href="mailto:info@stryv365.org">Contact</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="other-ways-to-give.html">Other Ways to Give</a></li>
+          <li><a href="enroll.html">Enroll</a></li>
+          <li><a href="events/index.html">Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
 
@@ -395,7 +426,7 @@
 
     <div class="footer-bottom">
       <div>&copy; 2026 STRYV365, Inc. &nbsp;·&nbsp; 501(c)(3) public charity</div>
-      <div><a href="#">Privacy</a></div>
+      <div><a href="contact.html">Contact</a></div>
     </div>
   </div>
 </footer>

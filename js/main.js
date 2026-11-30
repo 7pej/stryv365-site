@@ -107,4 +107,40 @@ document.addEventListener('DOMContentLoaded', function () {
 
   photoFrame(all('#feed .feed-item'), 4500, 850);
 
+  /* Mobile menu. The nav is hidden under 1040px until this opens it. */
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  /* Donation amount buttons. Picking one fills the custom field so the
+     chosen value is always visible in one place. */
+  var amounts = all('.amount');
+  var custom = document.getElementById('custom-amount');
+  amounts.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      amounts.forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      if (custom && btn.dataset.amount) custom.value = btn.dataset.amount;
+    });
+  });
+
+  /* Forms are drafts: nothing is wired to a backend yet, so intercept
+     the submit and say so rather than reloading the page. */
+  all('form[data-draft]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var note = form.querySelector('.form-result');
+      if (note) {
+        note.textContent = 'This form is a draft and is not connected yet. '
+          + 'Email media@stryv365.org in the meantime.';
+        note.hidden = false;
+      }
+    });
+  });
+
 });
