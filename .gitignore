@@ -19,8 +19,15 @@ images/events/2026-golf-outing/*
 images/events/2025-symposium/*
 images/events/2026-symposium/*
 images/events/2025-trivia/*
+images/events/2026-trivia/*
 !images/events/*/hero.jpg
 !images/events/*/photo-*.jpg
+# The sponsors folder has to be re-included before the logos inside it can
+# be, because git will not look inside a folder it is still ignoring. The
+# originals live in a differently named folder (<year>-golf-outing-sponsors)
+# and stay out.
+!images/events/*/sponsors/
+!images/events/*/sponsors/*.png
 
 # Partner logos before the resizing pass. Every original has spaces in
 # its filename; the processed versions never do.

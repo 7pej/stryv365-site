@@ -166,37 +166,149 @@ document.addEventListener('DOMContentLoaded', function () {
     slot.appendChild(frame);
   });
 
-  /* Sliding photo strip. Shows three at a time and shifts one along every
-     few seconds. The markup holds each photo once; this duplicates the set
-     so the track can keep moving the same way forever, then jumps back to
-     the start without animation when it reaches the copy. The frame looks
-     identical at that moment, so the jump cannot be seen. */
+  /* Full-size photo viewer. One per page, built the first time a photo is
+     clicked and reused after that. Whichever strip opened it hands over the
+     list of photos, so the arrows step through that strip's set. */
+  var viewer = null;
+
+  function lightbox() {
+    if (viewer) return viewer;
+
+    var box = document.createElement('div');
+    box.className = 'lightbox';
+    box.hidden = true;
+    box.innerHTML =
+      '<button type="button" class="lb-close" aria-label="Close">'
+      + '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">'
+      + '<path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="2"/></svg></button>'
+      + '<button type="button" class="lb-prev" aria-label="Previous photo">'
+      + '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">'
+      + '<path d="M17 2L6 13l11 11" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>'
+      + '<button type="button" class="lb-next" aria-label="Next photo">'
+      + '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">'
+      + '<path d="M9 2l11 11L9 24" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>'
+      + '<img alt=""><p></p>';
+    document.body.appendChild(box);
+
+    var img = box.querySelector('img');
+    var caption = box.querySelector('p');
+    var shots = [];
+    var at = 0;
+    var onClose = null;
+
+    function show(n) {
+      at = (n + shots.length) % shots.length;
+      img.src = shots[at].src;
+      img.alt = shots[at].alt;
+      caption.textContent = shots[at].alt;
+    }
+
+    function close() {
+      box.hidden = true;
+      document.body.style.overflow = '';
+      if (onClose) { onClose(); onClose = null; }
+    }
+
+    box.querySelector('.lb-close').addEventListener('click', close);
+    box.querySelector('.lb-prev').addEventListener('click', function () { show(at - 1); });
+    box.querySelector('.lb-next').addEventListener('click', function () { show(at + 1); });
+    // Clicking the backdrop closes; clicking the photo or an arrow does not.
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(at - 1);
+      if (e.key === 'ArrowRight') show(at + 1);
+    });
+
+    viewer = {
+      open: function (list, index, whenClosed) {
+        shots = list;
+        onClose = whenClosed;
+        show(index);
+        box.hidden = false;
+        // Stop the page itself scrolling behind the photo.
+        document.body.style.overflow = 'hidden';
+      }
+    };
+    return viewer;
+  }
+
+  /* Sliding photo strip. Shows three at a time and shifts one along on a
+     timer. The markup holds each photo once; this clones the set so the
+     track can keep moving the same way forever. At either end it jumps to
+     the matching position in the other copy with the transition switched
+     off, which cannot be seen because the frame is identical there.
+
+     The arrows steer it without stopping it: using one restarts the timer
+     so the next automatic move is a full interval away rather than landing
+     straight after the press. Only the full-size viewer pauses it, and it
+     picks up again when the viewer closes. */
   all('.strip').forEach(function (strip) {
     var track = strip.querySelector('.strip-track');
     if (!track) return;
     var originals = Array.prototype.slice.call(track.children);
-    if (originals.length < 4) return;         // nothing to slide past
+    var count = originals.length;
+    var section = strip.closest('section');
+    var nav = section && section.querySelector('.strip-nav');
+
+    if (count < 3) { if (nav) nav.hidden = true; return; }
 
     originals.forEach(function (item) { track.appendChild(item.cloneNode(true)); });
 
-    var index = 0;
-    function step() {
-      var first = track.children[0];
+    var shots = originals.map(function (item) {
+      var img = item.querySelector('img');
+      return { src: img.getAttribute('src'), alt: img.getAttribute('alt') || '' };
+    });
+
+    var pos = 0;
+    var timer = null;
+
+    function stride() {
       var gap = parseFloat(getComputedStyle(track).gap) || 0;
-      var stride = first.getBoundingClientRect().width + gap;
-      index += 1;
-      track.style.transform = 'translateX(' + (-index * stride) + 'px)';
-      if (index >= originals.length) {
-        setTimeout(function () {
-          track.classList.add('no-anim');
-          index = 0;
-          track.style.transform = 'translateX(0)';
-          void track.offsetHeight;            // force the reset to apply
-          track.classList.remove('no-anim');
-        }, 900);                              // must outlast the CSS transition
+      return track.children[0].getBoundingClientRect().width + gap;
+    }
+
+    function place(animate) {
+      if (!animate) track.classList.add('no-anim');
+      track.style.transform = 'translateX(' + (-pos * stride()) + 'px)';
+      if (!animate) {
+        void track.offsetHeight;              // commit before animating again
+        track.classList.remove('no-anim');
       }
     }
-    setInterval(step, 3600);
+
+    function next() {
+      if (pos >= count) { pos = 0; place(false); }
+      pos += 1; place(true);
+    }
+
+    function prev() {
+      if (pos === 0) { pos = count; place(false); }
+      pos -= 1; place(true);
+    }
+
+    function start() { if (!timer) timer = setInterval(next, 7200); }
+    function pause() { clearInterval(timer); timer = null; }
+
+    if (nav) {
+      nav.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-strip]');
+        if (!btn) return;
+        if (btn.dataset.strip === 'next') next(); else prev();
+        pause(); start();                     // full interval before the next one
+      });
+    }
+
+    track.addEventListener('click', function (e) {
+      if (e.target.tagName !== 'IMG') return;
+      var item = e.target.closest('.strip-item');
+      var i = Array.prototype.indexOf.call(track.children, item) % count;
+      pause();
+      lightbox().open(shots, i, start);
+    });
+
+    start();
   });
 
   /* Calendar. Everything past the first few entries starts hidden so the

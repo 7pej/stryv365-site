@@ -279,7 +279,10 @@ section{padding:100px 0}
 
 .news-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
 
-.event{display:grid;grid-template-columns:104px 1fr;gap:26px;align-items:center;padding:24px 0;border-top:2px solid var(--light-gray)}
+/* The date column is sized to the longest label rather than to the year.
+   "Professional Development" is two unbreakable words, and in a narrower
+   column they overflowed and ran into the divider on the right. */
+.event{display:grid;grid-template-columns:156px 1fr;gap:26px;align-items:center;padding:24px 0;border-top:2px solid var(--light-gray)}
 .event:last-of-type{border-bottom:2px solid var(--light-gray)}
 .event-date{text-align:center;border-right:2px solid var(--light-gray);padding-right:26px}
 .event-date b{display:block;font-family:var(--display);font-weight:700;font-size:36px;line-height:1;letter-spacing:-.04em}
@@ -408,8 +411,11 @@ section{padding:100px 0}
   .logo-slot{width:180px;height:44px}
   .logo img{height:40px}
   .arrow{width:44px;height:44px}
-  .event{grid-template-columns:84px 1fr;gap:18px}
-  .event-date{padding-right:18px}
+  /* Narrower screen, so the label tightens rather than the column eating
+     the half of the row the event title needs. */
+  .event{grid-template-columns:118px 1fr;gap:18px}
+  .event-date{padding-right:16px}
+  .event-date span{font-size:11px;letter-spacing:.08em}
   .footer-grid{grid-template-columns:1fr}
 }
 
@@ -893,9 +899,25 @@ a.card:hover .card-link::after{transform:translateX(6px)}
 .strip-track{display:flex;gap:22px;transition:transform .85s cubic-bezier(.4,0,.2,1)}
 .strip-track.no-anim{transition:none}
 .strip-item{flex:0 0 calc((100% - 44px) / 3)}
-.strip-item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.strip-item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in}
+
+/* The heading and the arrows share a line, the arrows pinned to the right. */
+.strip-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
+.strip-head .sec-head{margin-bottom:0}
+.strip-nav{display:flex;gap:10px;flex:none;padding-bottom:6px}
+.strip-nav button{
+  width:46px;height:46px;flex:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--black);background:var(--white);color:var(--black);
+  transition:background .15s,color .15s;
+}
+.strip-nav button:hover{background:var(--black);color:var(--white)}
 @media(max-width:860px){
   .strip-item{flex:0 0 calc((100% - 22px) / 2)}
+}
+@media(max-width:620px){
+  .strip-head{flex-wrap:wrap;gap:22px}
+  .strip-nav{padding-bottom:0}
 }
 @media(max-width:560px){
   .strip-item{flex:0 0 100%}
@@ -904,13 +926,54 @@ a.card:hover .card-link::after{transform:translateX(6px)}
   .strip-track{transition:none}
 }
 
-/* Sponsor shelf. Empty for now: the logos are not collected yet, so this
-   holds the space and says so rather than pretending. */
-.sponsor-shelf{
-  border:2px dashed #D6D6D8;background:var(--light-gray);
-  padding:44px 28px;text-align:center;
+/* Full-size photo viewer, opened by clicking a photo in a strip. One of
+   these is built per page and reused, so it sits outside the page flow. */
+.lightbox{
+  position:fixed;inset:0;z-index:200;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;padding:64px 72px;background:rgba(35,31,32,.94);
 }
-.sponsor-shelf p{color:var(--warm-gray);font-size:17px;margin:0 auto;max-width:560px}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:100%;max-height:82vh;width:auto;height:auto;display:block}
+.lightbox p{color:#D9D7D8;font-size:15.5px;text-align:center;max-width:680px;margin:0}
+.lightbox button{
+  position:absolute;cursor:pointer;color:var(--white);
+  background:none;border:0;padding:14px;line-height:0;
+  opacity:.75;transition:opacity .15s;
+}
+.lightbox button:hover{opacity:1}
+.lb-close{top:14px;right:16px}
+.lb-prev{left:10px;top:50%;transform:translateY(-50%)}
+.lb-next{right:10px;top:50%;transform:translateY(-50%)}
+@media(max-width:620px){
+  .lightbox{padding:60px 16px}
+  .lb-prev{left:0}
+  .lb-next{right:0}
+}
+
+/* Sponsor wall. Deliberately still, unlike the photo strip: a sponsor's
+   name has to stay put long enough to be read. Every card carries what
+   that sponsor paid for, and the named sponsorships are ordered first. */
+.sponsor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:20px}
+.sponsor{
+  border:2px solid #E3E3E4;background:var(--white);padding:24px 18px;
+  text-align:center;display:flex;flex-direction:column;
+}
+.sponsor-mark{height:84px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.sponsor-mark img{max-width:100%;max-height:100%;width:auto;height:auto}
+.sponsor p{margin:0 0 auto;font-size:14.5px;line-height:1.45}
+.sponsor-level{
+  display:block;margin-top:10px;
+  font-family:var(--display);font-weight:700;font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--red);
+}
+@media(max-width:560px){
+  .sponsor-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .sponsor{padding:18px 12px}
+  .sponsor-mark{height:66px}
+  .sponsor p{font-size:13px}
+  .sponsor-level{font-size:10px;letter-spacing:.1em}
+}
 
 /* The calendar opens showing a few entries; the rest are hidden until the
    button is pressed, so the list stops swallowing the page. */
