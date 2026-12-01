@@ -105,7 +105,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }, delay);
   }
 
-  photoFrame(all('#feed .feed-item'), 4500, 850);
+  /* Every .feed on the page gets its own rotation, so a program page can
+     use the same frame the home page does without borrowing its id. */
+  all('.feed').forEach(function (frame) {
+    photoFrame(Array.prototype.slice.call(frame.querySelectorAll('.feed-item')), 4500, 850);
+  });
 
   /* Mobile menu. The nav is hidden under 1040px until this opens it. */
   var toggle = document.querySelector('.nav-toggle');
@@ -126,6 +130,100 @@ document.addEventListener('DOMContentLoaded', function () {
       amounts.forEach(function (b) { b.classList.remove('selected'); });
       btn.classList.add('selected');
       if (custom && btn.dataset.amount) custom.value = btn.dataset.amount;
+    });
+  });
+
+  /* Video slots. Put the video's address, or just its ID, in data-youtube
+     on a .video block and this swaps the grey placeholder for a real
+     player:
+
+       <div class="video" data-youtube="https://youtu.be/d6gIHZKvSFg"></div>
+
+     Every shape YouTube's Share button hands out is accepted, so the link
+     can be pasted in exactly as copied. Leave the attribute empty and the
+     placeholder stays, which is how the slots sit until someone has a
+     video for them. */
+  function youtubeId(value) {
+    var v = (value || '').trim();
+    if (!v) return '';
+    if (/^[\w-]{11}$/.test(v)) return v;              // already a bare ID
+    var m = v.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
+    return m ? m[1] : '';
+  }
+
+  all('.video[data-youtube]').forEach(function (slot) {
+    var id = youtubeId(slot.getAttribute('data-youtube'));
+    if (!id) return;
+    var frame = document.createElement('iframe');
+    // nocookie is YouTube's own domain for embeds that do not set tracking
+    // cookies until the viewer actually presses play.
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id;
+    frame.title = slot.getAttribute('data-title') || 'STRYV365 video';
+    frame.loading = 'lazy';
+    frame.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    frame.allowFullscreen = true;
+    slot.innerHTML = '';
+    slot.appendChild(frame);
+  });
+
+  /* Sliding photo strip. Shows three at a time and shifts one along every
+     few seconds. The markup holds each photo once; this duplicates the set
+     so the track can keep moving the same way forever, then jumps back to
+     the start without animation when it reaches the copy. The frame looks
+     identical at that moment, so the jump cannot be seen. */
+  all('.strip').forEach(function (strip) {
+    var track = strip.querySelector('.strip-track');
+    if (!track) return;
+    var originals = Array.prototype.slice.call(track.children);
+    if (originals.length < 4) return;         // nothing to slide past
+
+    originals.forEach(function (item) { track.appendChild(item.cloneNode(true)); });
+
+    var index = 0;
+    function step() {
+      var first = track.children[0];
+      var gap = parseFloat(getComputedStyle(track).gap) || 0;
+      var stride = first.getBoundingClientRect().width + gap;
+      index += 1;
+      track.style.transform = 'translateX(' + (-index * stride) + 'px)';
+      if (index >= originals.length) {
+        setTimeout(function () {
+          track.classList.add('no-anim');
+          index = 0;
+          track.style.transform = 'translateX(0)';
+          void track.offsetHeight;            // force the reset to apply
+          track.classList.remove('no-anim');
+        }, 900);                              // must outlast the CSS transition
+      }
+    }
+    setInterval(step, 3600);
+  });
+
+  /* Calendar. Everything past the first few entries starts hidden so the
+     list does not take over the page; the button reveals the rest. */
+  all('[data-cal-toggle]').forEach(function (btn) {
+    var rest = document.getElementById(btn.getAttribute('data-cal-toggle'));
+    if (!rest) return;
+    btn.addEventListener('click', function () {
+      var open = !rest.hidden;
+      rest.hidden = open;
+      btn.textContent = open ? btn.dataset.more : btn.dataset.less;
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+
+  /* Easter egg. Any .egg-spot on a portrait pops its sparkle for a moment
+     when clicked. The image path rides on the element so this works at any
+     folder depth, and the node is removed afterwards so repeat clicks
+     always restart the animation rather than stacking up. */
+  all('.egg-spot').forEach(function (spot) {
+    spot.addEventListener('click', function () {
+      var sparkle = document.createElement('img');
+      sparkle.src = spot.getAttribute('data-sparkle');
+      sparkle.className = 'egg-sparkle';
+      sparkle.alt = '';
+      spot.parentNode.appendChild(sparkle);
+      sparkle.addEventListener('animationend', function () { sparkle.remove(); });
     });
   });
 

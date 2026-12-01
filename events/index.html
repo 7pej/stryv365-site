@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Archivo+Narrow:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/style.css?v=2">
 </head>
 <body>
 
@@ -71,9 +71,10 @@
     <div class="nav-item">
       <a href="../events/index.html" class="current">News &amp; Events</a>
       <div class="submenu">
-        <a href="../events/trivia-night.html">Virtual Trivia Night</a>
         <a href="../events/golf-outing.html">Fore The Kids Golf Outing</a>
         <a href="../events/trauma-symposium.html">Trauma Symposium</a>
+        <a href="../events/trivia-night.html">Virtual Trivia Night</a>
+        <a href="../events/newsletter.html">Newsletter</a>
       </div>
     </div>
     <div class="nav-item">
@@ -103,6 +104,16 @@
   </div>
 </section>
 
+<!-- Section tabs. Events and the newsletter are the two things this part
+     of the site holds, so they sit side by side at the top of both pages. -->
+<div class="yearnav">
+  <div class="wrap">
+    <span class="yearnav-label">In this section</span>
+    <a href="index.html" class="current">Events</a>
+    <a href="newsletter.html">Newsletter</a>
+  </div>
+</div>
+
 <section style="padding-bottom:0">
   <div class="wrap">
     <div class="upcoming">
@@ -121,29 +132,28 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-label">Our Events</span>
-      <h2>Three a year, every year.</h2>
-      <p>Each one has its own page with past years, photos, and how to take part.</p>
+      <h2>Our three main events.</h2>
     </div>
     <div class="cards">
-      <a class="card" href="trivia-night.html">
-        <div class="ph"><span>photo &nbsp;·&nbsp; Virtual Trivia Night &nbsp;·&nbsp; 4:3</span></div>
-        <div class="card-tag">Fundraiser</div>
-        <h3>Virtual Trivia Night</h3>
-        <p>Our annual virtual fundraiser. Teams of up to six, prizes, and a very loose definition of trivia.</p>
-        <span class="card-link">See the event</span>
-      </a>
       <a class="card" href="golf-outing.html">
-        <div class="ph"><span>photo &nbsp;·&nbsp; Fore The Kids Golf Outing &nbsp;·&nbsp; 4:3</span></div>
+        <img src="../images/events/card-golf-outing.jpg" alt="Golfers at the Fore The Kids Golf Outing">
         <div class="card-tag">Fundraiser</div>
         <h3>Fore The Kids Golf Outing</h3>
         <p>A full day on the course with sponsors, foursomes, and a cause. Proceeds fund summer programming.</p>
         <span class="card-link">See the event</span>
       </a>
       <a class="card" href="trauma-symposium.html">
-        <div class="ph"><span>photo &nbsp;·&nbsp; Trauma Symposium &nbsp;·&nbsp; 4:3</span></div>
+        <img src="../images/events/card-symposium.jpg" alt="A speaker at the Trauma Symposium">
         <div class="card-tag">Professional Development</div>
         <h3>Trauma Symposium</h3>
         <p>A full day of trauma-informed practice for educators, coaches, clinicians, and community partners.</p>
+        <span class="card-link">See the event</span>
+      </a>
+      <a class="card" href="trivia-night.html">
+        <img src="../images/events/card-trivia-night.jpg" alt="Teams on screen during the Virtual Trivia Night">
+        <div class="card-tag">Fundraiser</div>
+        <h3>Virtual Trivia Night</h3>
+        <p>Our annual virtual fundraiser. Teams of up to six, prizes, and a very loose definition of trivia.</p>
         <span class="card-link">See the event</span>
       </a>
     </div>
@@ -157,6 +167,7 @@
     <div class="sec-head">
       <span class="sec-label">Full Calendar</span>
       <h2>Every event, past and upcoming.</h2>
+      <p>The three most recent are below. Open the full list for everything else.</p>
     </div>
     <div class="event">
       <div class="event-date"><b>2026</b><span>Fundraiser</span></div>
@@ -182,78 +193,78 @@
         <a href="trauma-symposium-2026.html" class="event-link">Details &rarr;</a>
       </div>
     </div>
-    <div class="event">
+    <div class="cal-rest" id="cal-rest" hidden>
+      <div class="event">
       <div class="event-date"><b>2025</b><span>Fundraiser</span></div>
       <div>
         <h4>3rd Annual Virtual Trivia Night</h4>
         <p>[date]</p>
         <a href="trivia-night-2025.html" class="event-link">Details &rarr;</a>
       </div>
-    </div>
-    <div class="event">
+      </div>
+      <div class="event">
       <div class="event-date"><b>2025</b><span>Fundraiser</span></div>
       <div>
         <h4>2nd Annual Fore The Kids Golf Outing</h4>
         <p>[date]</p>
         <a href="golf-outing-2025.html" class="event-link">Details &rarr;</a>
       </div>
-    </div>
-    <div class="event">
+      </div>
+      <div class="event">
       <div class="event-date"><b>2025</b><span>Professional Development</span></div>
       <div>
         <h4>4th Annual Trauma Symposium</h4>
         <p>[date]</p>
         <a href="trauma-symposium-2025.html" class="event-link">Details &rarr;</a>
       </div>
-    </div>
-    <div class="event">
+      </div>
+      <div class="event">
       <div class="event-date"><b>2024</b><span>Fundraiser</span></div>
       <div>
         <h4>2nd Annual Virtual Trivia Night</h4>
         <p>[date]</p>
         <a href="trivia-night-2024.html" class="event-link">Details &rarr;</a>
       </div>
-    </div>
-    <div class="event">
+      </div>
+      <div class="event">
       <div class="event-date"><b>2024</b><span>Fundraiser</span></div>
       <div>
         <h4>1st Annual Fore The Kids Golf Outing</h4>
         <p>[date]</p>
         <a href="golf-outing-2024.html" class="event-link">Details &rarr;</a>
       </div>
-    </div>
-    <div class="event">
+      </div>
+      <div class="event">
       <div class="event-date"><b>2024</b><span>Professional Development</span></div>
       <div>
         <h4>3rd Annual Trauma Symposium</h4>
         <p>[date]</p>
         <a href="trauma-symposium-2024.html" class="event-link">Details &rarr;</a>
       </div>
-    </div>
-    <div class="event">
+      </div>
+      <div class="event">
       <div class="event-date"><b>2023</b><span>Fundraiser</span></div>
       <div>
         <h4>1st Annual Virtual Trivia Night</h4>
         <p>[date]</p>
         <a href="trivia-night-2023.html" class="event-link">Details &rarr;</a>
       </div>
-    </div>
-    <div class="event">
+      </div>
+      <div class="event">
       <div class="event-date"><b>2023</b><span>Professional Development</span></div>
       <div>
         <h4>2nd Annual Trauma Symposium</h4>
         <p>[date]</p>
         <a href="trauma-symposium-2023.html" class="event-link">Details &rarr;</a>
       </div>
-    </div>
-    <div class="event">
-      <div class="event-date"><b>2022</b><span>Professional Development</span></div>
-      <div>
-        <h4>1st Annual Trauma Symposium</h4>
-        <p>[date]</p>
-        <a href="trauma-symposium-2022.html" class="event-link">Details &rarr;</a>
       </div>
     </div>
+    <div class="cal-more">
+      <button type="button" class="btn btn-line" data-cal-toggle="cal-rest"
+              data-more="Show all 11 events" data-less="Show fewer"
+              aria-expanded="false">Show all 11 events</button>
+    </div>
+
   </div>
 </section>
 
@@ -347,6 +358,6 @@
   </div>
 </footer>
 
-<script src="../js/main.js"></script>
+<script src="../js/main.js?v=2"></script>
 </body>
 </html>

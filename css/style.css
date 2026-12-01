@@ -68,6 +68,11 @@ h1,h2,h3,h4,h5{
   padding:20px;
 }
 .ph.on-black{background-image:repeating-linear-gradient(45deg,#2E2A2B 0 14px,#231F20 14px 28px);color:#6E6869}
+
+/* A photo shown whole, at its own proportions, instead of being cropped to
+   fit a fixed frame. For shots where what is in the picture matters more
+   than the column lining up to a tidy edge. */
+.full-shot{display:block;width:100%;height:auto}
 .ph span{max-width:300px;line-height:1.6}
 
 /* ---------- buttons ---------- */
@@ -381,7 +386,6 @@ section{padding:100px 0}
   .story-slide.active{grid-template-columns:1fr;gap:26px}
   .stories-foot{padding-left:0}
   .news-grid{grid-template-columns:1fr;gap:44px}
-  .feed{height:420px}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 
@@ -389,8 +393,17 @@ section{padding:100px 0}
 
 @media(max-width:620px){
   section{padding:66px 0}
-  .utility-left{gap:16px}
-  .header .wrap{height:76px}
+  /* Buttons hold their label on one line everywhere else, which is right
+     until the label is longer than the screen. Below this width one is
+     allowed to wrap rather than push the whole page sideways. */
+  .btn{white-space:normal;text-align:center;max-width:100%}
+
+  /* The phone number is wide enough to wrap on a narrow screen, so the bar
+     is given room to become two lines rather than letting the text spill
+     above and below the black band. */
+  .utility .wrap{height:auto;min-height:44px;flex-wrap:wrap;gap:4px 16px;padding-top:9px;padding-bottom:9px}
+  .utility-left{gap:16px;flex-wrap:wrap}
+  .header .wrap{min-height:76px}
   .nav>a{padding:0}
   .logo-slot{width:180px;height:44px}
   .logo img{height:40px}
@@ -503,6 +516,10 @@ section{padding:100px 0}
 .prose a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
 
 .split{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+/* A grid item refuses to shrink below its widest child unless it is told
+   it may. Without this a long word, a wide form field or a fixed-size
+   image pushes its whole column off the side of a phone screen. */
+.split > *,.split-even > *,.news-grid > *,.cards > *,.person-head > *{min-width:0}
 .split-even{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 
 /* ---------- video ---------- */
@@ -534,6 +551,30 @@ section{padding:100px 0}
   overflow:hidden;
 }
 .flip-front img,.flip-front .ph{width:100%;height:100%;object-fit:cover}
+
+/* ---------- framing a headshot ----------------------------------------
+   Every portrait takes two optional knobs. Put them on the card's outer
+   <div> on the grid page, or on the <div> around the photo on a bio page:
+
+       <div style="--pos:50% 30%;--zoom:1.2">
+
+   --pos   the point in the photo to keep in view, across then down.
+           50% 50% is dead centre, which is the default. Lower the second
+           number to show more of the top of the frame.
+   --zoom  1 is the photo as exported. 1.2 is twenty percent closer in.
+
+   Both knobs only push in and move around. They cannot pull back wider
+   than the file, because the photos are exported already cut to 3:4 and
+   the rest of the original is not in them. If a shot needs more room than
+   this gives, the crop has to be redone from the original.           */
+.flip-front img,
+.person-head img{
+  object-position:var(--pos,50% 50%);
+  transform:scale(var(--zoom,1));
+  transform-origin:var(--pos,50% 50%);
+}
+/* So a zoomed photo is clipped by its frame instead of spilling over. */
+.person-head > div:first-child{overflow:hidden}
 .flip-back{
   transform:rotateY(180deg);background:var(--red);color:var(--white);
   display:flex;flex-direction:column;justify-content:flex-end;padding:26px 24px;
@@ -559,6 +600,54 @@ section{padding:100px 0}
   font-family:var(--display);font-weight:700;font-size:16px;
   letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:14px;
 }
+
+/* A quote some people open their bio with. Sentence case on purpose: these
+   run long, and in the brand's all-caps heading style they read as shouting. */
+.person-quote{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(19px,2vw,24px);line-height:1.3;
+  border-left:3px solid var(--red);padding-left:20px;
+  margin:0 0 24px;
+}
+.person-quote cite{
+  display:block;margin-top:10px;font-style:normal;
+  font-family:var(--text);font-weight:400;font-size:15px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--warm-gray);
+}
+
+/* Easter egg. A portrait can carry one invisible spot that pops a sparkle
+   when clicked. Put the spot's position on the wrapper as --eye-x/--eye-y
+   and the sparkle inherits it, so both stay in step if the crop changes.
+   The hit area is deliberately small: it should take aiming to find. */
+.portrait-egg{position:relative}
+.egg-spot{
+  position:absolute;left:var(--eye-x);top:var(--eye-y);
+  width:7%;aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;cursor:pointer;
+}
+/* Two classes deep on purpose: .person-head img sets width:100% and a 3:4
+   ratio for the portrait, and a bare .egg-sparkle loses to it. */
+.portrait-egg .egg-sparkle{
+  position:absolute;left:var(--eye-x);top:var(--eye-y);
+  width:18%;height:auto;aspect-ratio:1;pointer-events:none;opacity:0;
+  animation:tink 620ms ease-out forwards;
+}
+@keyframes tink{
+  0%  {opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(-30deg)}
+  30% {opacity:1;transform:translate(-50%,-50%) scale(1.1)  rotate(6deg)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(.8)   rotate(22deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .egg-sparkle{animation:tink-still 620ms steps(1) forwards}
+  @keyframes tink-still{
+    0%{opacity:1;transform:translate(-50%,-50%)}
+    100%{opacity:0;transform:translate(-50%,-50%)}
+  }
+}
+
+.person-contact{margin-top:22px;font-size:16.5px}
+.person-contact a{color:var(--warm-gray);border-bottom:1px solid var(--light-gray)}
+.person-contact a:hover{color:var(--red);border-bottom-color:var(--red)}
 
 /* ---------- forms ---------- */
 
@@ -615,6 +704,27 @@ a.card:hover{transform:translateY(-6px)}
   text-transform:uppercase;color:var(--red);display:inline-flex;gap:9px;align-items:center;
 }
 .card-link::after{content:'→';transition:transform .18s}
+
+/* Numbered steps. Same cards as anywhere else, but the tag becomes a red
+   marker and a rule runs from each marker to the next, so three separate
+   boxes read as one sequence instead of three unrelated points. The rule
+   is drawn per card rather than as one line across the row, so it stops at
+   the last marker instead of trailing off the right edge. */
+.steps .card{position:relative;padding-top:54px}
+.steps .card-tag{
+  position:absolute;top:0;left:0;margin:0;
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--red);color:var(--white);
+  font-size:14px;letter-spacing:0;
+}
+.steps .card:not(:last-child)::after{
+  content:'';position:absolute;top:18px;left:48px;
+  /* across the rest of this card, then over the 26px grid gap, landing on
+     the next marker. Update if the .cards gap changes. */
+  width:calc(100% - 22px);
+  height:2px;background:var(--light-gray);
+}
 a.card:hover .card-link::after{transform:translateX(6px)}
 
 /* ---------- article list ---------- */
@@ -624,19 +734,6 @@ a.card:hover .card-link::after{transform:translateX(6px)}
 .article-source{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
 .article h4{font-size:22px;margin-bottom:5px;text-transform:none;letter-spacing:-.01em}
 .article p{font-size:16px;color:var(--warm-gray)}
-
-/* ---------- year archive ---------- */
-
-.years{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.year{
-  display:flex;flex-direction:column;justify-content:space-between;
-  border:2px solid var(--black);padding:26px 24px;min-height:150px;transition:all .18s;
-}
-.year:hover{background:var(--black);color:var(--white)}
-.year b{font-family:var(--display);font-weight:700;font-size:40px;line-height:1;letter-spacing:-.04em}
-.year span{font-size:16px;margin-top:8px}
-.year em{font-style:normal;font-family:var(--display);font-weight:700;font-size:13.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--red);margin-top:14px}
-.year:hover em{color:var(--white)}
 
 /* ---------- upcoming highlight ---------- */
 
@@ -660,7 +757,10 @@ a.card:hover .card-link::after{transform:translateX(6px)}
 
 @media(max-width:1040px){
   .nav-toggle{display:flex}
-  .header .wrap{flex-wrap:wrap}
+  /* Below this width the buttons and the nav drop onto lines of their own,
+     so the header has to be free to grow. With a fixed height they spilled
+     out of the white band and drew straight over the page behind it. */
+  .header .wrap{flex-wrap:wrap;height:auto;min-height:96px}
   .nav{
     display:none;order:3;flex-basis:100%;flex-direction:column;
     align-items:stretch;gap:0;margin:0;padding:10px 0 20px;
@@ -680,8 +780,10 @@ a.card:hover .card-link::after{transform:translateX(6px)}
 
   .people-grid > *{flex-basis:calc((100% - 24px) / 2)}
   .cards,.cards.four{grid-template-columns:repeat(2,1fr)}
+  /* Below three across, the connector would point at a card that has
+     wrapped onto the next line, so the markers stand on their own. */
+  .steps .card:not(:last-child)::after{display:none}
   .split,.split-even,.person-head{grid-template-columns:1fr;gap:40px}
-  .years{grid-template-columns:1fr 1fr}
   .upcoming{grid-template-columns:1fr;gap:26px}
   .plogo-grid{grid-template-columns:repeat(3,1fr)}
   .amounts{grid-template-columns:1fr 1fr}
@@ -694,9 +796,128 @@ a.card:hover .card-link::after{transform:translateX(6px)}
   .form-card{padding:30px 22px}
   .people-grid > *{flex-basis:100%}
   .cards,.cards.two,.cards.four{grid-template-columns:1fr}
-  .years{grid-template-columns:1fr}
   .gallery{grid-template-columns:1fr 1fr}
   .plogo-grid{grid-template-columns:1fr 1fr}
   .field-row{grid-template-columns:1fr}
   .upcoming{padding:32px 24px}
 }
+
+/* ======================================================================
+   HEADSHOT FRAMING  —  edit this block, nothing else
+   ======================================================================
+   One line per person. Change the numbers and reload; it updates that
+   person everywhere at once, on the grid and on their own page.
+
+     --pos    the point in the photo to keep in view: across, then down.
+              50% 50% is dead centre. Drop the second number to show more
+              of the top, for example 50% 30% to lift the framing.
+     --zoom   1 is the photo as it was exported. 1.2 is twenty per cent
+              closer in. Below 1 does nothing useful, see the note below.
+
+   Leaving a line at "50% 50%" and "1" is the same as not setting it.
+
+   The one limit: these only push in and move around inside the picture.
+   They cannot pull back to show more than the file holds, because the
+   photos were cut to 3:4 on export and the rest of the original is not
+   in them. If someone needs a wider crop than this allows, say so and
+   the file gets re-cut from the original photo.
+   ====================================================================== */
+
+/* ---- staff ---- */
+.ph-brandon-currie        {--pos:50% 50%; --zoom:1}   /* Dr. Brandon Currie */
+.ph-cody-hallowell        {--pos:50% 50%; --zoom:1}   /* Cody Hallowell */
+.ph-hassan-rahim          {--pos:50% 50%; --zoom:1}   /* Hassan Rahim */
+.ph-paula-lumelsky        {--pos:50% 50%; --zoom:1}   /* Paula Schevers-Lumelsky */
+.ph-tim-wofford           {--pos:50% 50%; --zoom:1}   /* Tim Wofford */
+.ph-john-paul-kiatoukaysy {--pos:50% 50%; --zoom:1}   /* John Paul Kiatoukaysy */
+.ph-jennifer-stock        {--pos:50% 50%; --zoom:1}   /* Jennifer Stock */
+.ph-jocelyn-white         {--pos:50% 50%; --zoom:1}   /* Jocelyn White */
+.ph-briana-mcquay         {--pos:50% 50%; --zoom:1}   /* Briana McQuay */
+.ph-daron-moore           {--pos:50% 50%; --zoom:1}   /* Daron Moore */
+.ph-katie-young-eagle     {--pos:50% 50%; --zoom:1}   /* Kaitlin Young Eagle */
+.ph-james-forster         {--pos:50% 50%; --zoom:1}   /* James Forster */
+.ph-paul-johnson          {--pos:50% 50%; --zoom:1}   /* Paul Johnson */
+
+/* ---- board ---- */
+/* Brandon and Cody are on both lists, so their line above already frames
+   them on the staff grid, the board grid and their bio page alike. The two
+   lines at the end of this block override just their board card.
+
+   That is the general pattern: a plain .ph- line sets a person everywhere,
+   and putting .board-grid in front of it changes only the board page.
+   .person-head in front of it would change only their own bio page. */
+.ph-aubrey-annan   {--pos:40% 20%; --zoom:1.4}   /* Aubrey Annan */
+.ph-quenton-brown  {--pos:50% 50%; --zoom:1}   /* Quenton Brown */
+.ph-lauren-holiday {--pos:50% 50%; --zoom:1}   /* Lauren Holiday */
+.ph-deb-kerr       {--pos:30% 25%; --zoom:1.45}   /* Dr. Deborah Kerr */
+.ph-larry-krupp    {--pos:22% 20%; --zoom:1.45}   /* Larry Krupp */
+.ph-paul-krupski   {--pos:38% 25%; --zoom:1.45}   /* Paul Krupski */
+.ph-john-meuer     {--pos:10% 10%; --zoom:1.5}   /* Dr. John Meuer */
+.ph-hill-moua      {--pos:25% 25%; --zoom:1.45}   /* Hill Moua */
+
+/* ---- board card only, overriding the lines above ---- */
+.board-grid .ph-brandon-currie {--pos:45% 9%; --zoom:1.4}   /* Dr. Brandon Currie, board card */
+.board-grid .ph-cody-hallowell {--pos:50% 25%; --zoom:1.2}   /* Cody Hallowell, board card */
+
+/* ---------- event pages ----------------------------------------------- */
+
+/* Year switcher. Sits at the very top of an event page, before anything
+   else, because moving between years is the main thing people come to do.
+   A year with no page yet is rendered as a <span> rather than a link, so
+   it still shows in the run of years without being clickable. */
+.yearnav{background:var(--light-gray);border-bottom:1px solid #E3E3E4}
+.yearnav .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+.yearnav-label{
+  font-family:var(--display);font-weight:700;font-size:14px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--warm-gray);margin-right:4px;
+}
+.yearnav a,.yearnav .no-page{
+  font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.04em;
+  padding:11px 22px;border:2px solid var(--black);background:var(--white);color:var(--black);
+  transition:background .15s,color .15s;
+}
+.yearnav a:hover{background:var(--black);color:var(--white)}
+.yearnav a.current{background:var(--red);border-color:var(--red);color:var(--white)}
+/* A year with no page yet: visibly present, plainly not clickable. */
+.yearnav .no-page{
+  display:block;border-color:#CFCFD1;color:#A9A6A7;
+  background:transparent;cursor:default;
+}
+
+/* Sliding photo strip. Three across, shifting one along at a time on a
+   timer. The track holds the photos twice over so it can keep moving in
+   one direction; when it reaches the copy it jumps back with the
+   transition switched off, which is invisible because the frame is
+   identical at that point. */
+.strip{overflow:hidden}
+.strip-track{display:flex;gap:22px;transition:transform .85s cubic-bezier(.4,0,.2,1)}
+.strip-track.no-anim{transition:none}
+.strip-item{flex:0 0 calc((100% - 44px) / 3)}
+.strip-item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+@media(max-width:860px){
+  .strip-item{flex:0 0 calc((100% - 22px) / 2)}
+}
+@media(max-width:560px){
+  .strip-item{flex:0 0 100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .strip-track{transition:none}
+}
+
+/* Sponsor shelf. Empty for now: the logos are not collected yet, so this
+   holds the space and says so rather than pretending. */
+.sponsor-shelf{
+  border:2px dashed #D6D6D8;background:var(--light-gray);
+  padding:44px 28px;text-align:center;
+}
+.sponsor-shelf p{color:var(--warm-gray);font-size:17px;margin:0 auto;max-width:560px}
+
+/* The calendar opens showing a few entries; the rest are hidden until the
+   button is pressed, so the list stops swallowing the page. */
+.cal-rest[hidden]{display:none}
+.cal-more{display:flex;justify-content:center;margin-top:30px}
+
+/* The flyer on an event page is a link, so it needs the same lift the
+   cards get rather than sitting there looking inert. */
+.promo-link{display:block;transition:transform .2s ease}
+.promo-link:hover{transform:translateY(-4px)}

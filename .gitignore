@@ -1,23 +1,58 @@
 # Source originals. Full-resolution exports the web versions were made
-# from. The site never loads these, and they would add roughly 82 MB to
+# from. The site never loads these, and they would add roughly 600 MB to
 # the repo. Keep them on the drive, out of version control.
 
-# Video frame grabs used for the testimonial portraits
-images/Mikel.png
-images/Braylon.png
-images/Simone.png
-
-# Camera exports used for the program cards
-images/peak-time.jpg
-images/ris.jpg
-images/stryvtime.jpg
-
-# Camera exports used for the photo feed
-images/events/2026-*.jpg
+# Event photo originals, about 550 MB across the year folders. The flyers
+# ending in MAIN are the full-size versions of images/banner-*; each year
+# folder is a set of straight camera exports with the handful of web versions
+# sitting alongside them. So every year folder is emptied and then the web
+# versions are let back in by name: hero.jpg is the one in the recap, and
+# photo-1 upwards are the ones in the sliding strip.
+#
+# These have to be written as "<folder>/*" rather than "<folder>/". Git does
+# not look inside a folder it has been told to ignore outright, so the
+# exceptions below would never be read.
+images/events/*MAIN.jpg
+images/events/*MAIN.png
+images/events/2025-golf-outing/*
+images/events/2026-golf-outing/*
+images/events/2025-symposium/*
+images/events/2026-symposium/*
+images/events/2025-trivia/*
+!images/events/*/hero.jpg
+!images/events/*/photo-*.jpg
 
 # Partner logos before the resizing pass. Every original has spaces in
 # its filename; the processed versions never do.
 images/partners/* *.png
+
+# Group photos on the Who We Are page. The web versions are
+# team-group.jpg and board-speaker.jpg.
+images/TEAM.jpg
+images/BOARD.jpg
+
+# Headshot originals, about 180 MB of them. The web versions in the same
+# folder are named for the person's slug, lowercase and hyphenated. The two
+# patterns cover the studio exports; the board shots are listed by name
+# because several are a single capitalised word and no safe pattern tells
+# "Larry.jpg" apart from a slug without also risking the processed files.
+images/team/*.png
+images/team/* *.jpg
+images/team/Aubrey.jpg
+images/team/Deb.jpg
+images/team/Hill.jpg
+images/team/Larry.jpg
+images/team/Lauren.jpg
+images/team/Quenton.jpg
+
+# Programme photo originals. The web versions are images/programs/hero-*.jpg
+# and images/programs/<programme>/feed-N.jpg; everything else in those
+# subfolders is a full-size export or a video frame grab.
+images/programs/*/peakteam*.jpg
+images/programs/*/ris*.jpg
+images/programs/*/stryvtime*.jpg
+images/programs/*/*.png
+images/programs/*/* *.jpg
 
 # OS clutter
 Thumbs.db
