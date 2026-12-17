@@ -111,6 +111,35 @@ document.addEventListener('DOMContentLoaded', function () {
     photoFrame(Array.prototype.slice.call(frame.querySelectorAll('.feed-item')), 4500, 850);
   });
 
+  /* Activity reel on the city pages. Same rotation as the photo frame, but
+     each item is a photo and its write-up together. The items are stacked
+     on top of each other and so have no height of their own, which would
+     collapse the frame; this measures the tallest and holds the frame open
+     at that height, then measures again whenever the width changes. */
+  all('.reel').forEach(function (reel) {
+    var items = Array.prototype.slice.call(reel.querySelectorAll('.reel-item'));
+    if (!items.length) return;
+
+    function fit() {
+      reel.style.height = 'auto';
+      var tallest = 0;
+      items.forEach(function (item) {
+        var h = item.getBoundingClientRect().height;
+        if (h > tallest) tallest = h;
+      });
+      reel.style.height = tallest + 'px';
+    }
+
+    fit();
+    window.addEventListener('resize', fit);
+    // Images change the height once they land, so measure again then.
+    all('.reel img').forEach(function (img) {
+      if (!img.complete) img.addEventListener('load', fit);
+    });
+
+    photoFrame(items, 6000, 850);
+  });
+
   /* Mobile menu. The nav is hidden under 1040px until this opens it. */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.nav');
@@ -256,11 +285,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     originals.forEach(function (item) { track.appendChild(item.cloneNode(true)); });
 
-    var shots = originals.map(function (item) {
-      var img = item.querySelector('img');
-      return { src: img.getAttribute('src'), alt: img.getAttribute('alt') || '' };
-    });
-
     var pos = 0;
     var timer = null;
 
@@ -300,13 +324,25 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
-    track.addEventListener('click', function (e) {
-      if (e.target.tagName !== 'IMG') return;
-      var item = e.target.closest('.strip-item');
-      var i = Array.prototype.indexOf.call(track.children, item) % count;
-      pause();
-      lightbox().open(shots, i, start);
-    });
+    // A strip of cards rather than photos opts out of the viewer, but still
+    // cycles and still answers its arrows. The photo list is gathered here
+    // rather than up front, because a card strip has no photos to gather.
+    if (!strip.hasAttribute('data-no-zoom')) {
+      var shots = [];
+      originals.forEach(function (item) {
+        var img = item.querySelector('img');
+        if (img) shots.push({ src: img.getAttribute('src'), alt: img.getAttribute('alt') || '' });
+      });
+      if (shots.length === count) {
+        track.addEventListener('click', function (e) {
+          if (e.target.tagName !== 'IMG') return;
+          var item = e.target.closest('.strip-item');
+          var i = Array.prototype.indexOf.call(track.children, item) % count;
+          pause();
+          lightbox().open(shots, i, start);
+        });
+      }
+    }
 
     start();
   });
